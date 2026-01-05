@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جبل القلعة | قلب عمّان التاريخي</title>
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0c1222;
+  --card:rgba(245,247,250,.12);
+  --stroke:rgba(245,247,250,.20);
+  --text:#f5f7fa;
+  --muted:rgba(245,247,250,.65);
+  --c1:#e7edf5;
+  --c2:#9fb4d9;
+  --c3:#5b6fa8;
+  --r:22px;
+  --shadow:0 30px 80px rgba(5,10,25,.55);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Cairo", sans-serif;
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(231,237,245,.12), transparent 60%),
+    radial-gradient(800px 400px at 10% 10%, rgba(95,120,180,.15), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.8;
+}
+
+.container{width:min(1200px,92%);margin:auto}
+
+/* NAV */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(12,18,34,.75);
+  border-bottom:1px solid var(--stroke);
+}
+.navIn{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 0;
+}
+.logo{font-weight:900}
+.nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-inline:10px;
+  font-weight:700;
+}
+.nav a:hover{color:var(--text)}
+
+/* HERO */
+.hero{padding:80px 0 60px}
+.heroGrid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr; /* النص على اليمين والكاميرا على اليسار */
+  gap:24px;
+  align-items:center;
+}
+@media(max-width:900px){
+  .heroGrid{grid-template-columns:1fr} /* على الموبايل الكاميرا تحت النص */
+}
+.hero h1{
+  font-size:clamp(32px,5vw,56px);
+  font-weight:900;
+}
+.grad{
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{color:var(--muted);max-width:520px}
+
+.btns{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:12px 20px;
+  border-radius:999px;
+  border:1px solid var(--stroke);
+  background:var(--card);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:800;
+}
+.btn.primary{
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#0c1222;
+}
+
+/* CAMERA HERO */
+.heroImg{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:800px;
+  width:100%;
+  height:300px;
+}
+
+.camera-body{
+  position:relative;
+  width:300px;
+  height:180px;
+  background:linear-gradient(145deg,#1b1b1b,#333);
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.6);
+  transform-style:preserve-3d;
+}
+
+/* شعار كانون */
+.camera-logo{
+  position:absolute;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:"Cairo", sans-serif;
+  font-weight:900;
+  color:#ff0000;
+  font-size:18px;
+  letter-spacing:1px;
+  text-shadow:0 1px 2px rgba(0,0,0,0.6);
+}
+
+.camera-top{
+  position:absolute;
+  top:-25px;
+  left:50%;
+  transform:translateX(-50%);
+  width:80px;
+  height:25px;
+  background:#111;
+  border-radius:6px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.3);
+}
+
+.lens{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:100px;
+  height:100px;
+  background:radial-gradient(circle at 30% 30%, #555, #000);
+  border-radius:50%;
+  box-shadow:0 0 25px rgba(255,255,255,0.3), inset 0 0 20px rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lens-glass{
+  width:70%;
+  height:70%;
+  background:radial-gradient(circle at 30% 30%, #9fc9ff, #0a0a0a);
+  border-radius:50%;
+  box-shadow:0 0 20px rgba(160,190,255,0.6);
+  animation: rotateLens 12s linear infinite;
+}
+
+@keyframes rotateLens{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+/* SECTION */
+.section{padding:70px 0}
+.section h2{font-size:32px;font-weight:900}
+.section p{color:var(--muted)}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;
+}
+.photo{
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  background:var(--card);
+}
+.photo img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  transition:.35s;
+}
+.photo img:hover{
+  transform:scale(1.07);
+}
+.photo figcaption{
+  padding:8px 12px;
+  background:rgba(12,18,34,.65);
+  color:var(--text);
+  font-size:14px;
+  text-align:center;
+  border-top:1px solid var(--stroke);
+}
+
+/* EXPERIENCE FORM */
+.expForm{
+  margin-top:24px;
+  max-width:520px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.expForm input,
+.expForm textarea{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:14px;
+  padding:14px 16px;
+  font-family:"Cairo", sans-serif;
+  color:var(--text);
+}
+.expForm input::placeholder,
+.expForm textarea::placeholder{color:var(--muted)}
+
+/* MAP */
+.map{
+  border-radius:var(--r);
+  overflow:hidden;
+  border:1px solid var(--stroke);
+  box-shadow:var(--shadow);
+}
+iframe{
+  width:100%;
+  height:600px;
+  border:0;
+  border-radius:var(--r);
+}
+
+/* FOOTER */
+footer{
+  padding:40px 0 80px;
+  text-align:center;
+  color:var(--muted);
+  font-weight:700;
+}
+
+/* WhatsApp */
+.wa{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  background:linear-gradient(135deg,var(--c2),var(--c3));
+  color:#0c1222;
+  padding:12px 20px;
+  border-radius:999px;
+  font-weight:900;
+  text-decoration:none;
+  box-shadow:var(--shadow);
+}
+/* BOOKLET QR */
+.qr-box{
+  margin-top:24px;
+  display:flex;
+  justify-content:center;
+}
+
+.qr-box img{
+  width:260px;
+  max-width:100%;
+  padding:16px;
+  background:white;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="container navIn">
+    <div class="logo">جبل القلعة</div>
+    <div>
+      <a href="#hero">الرئيسية</a>
+      <a href="#gallery">المعالم</a>
+      <a href="#experience">تجربتك</a>
+      <a href="#map">الموقع</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container heroGrid">
+    <!-- النص على اليمين -->
+    <div>
+      <h1><span class="grad">جبل القلعة</span><br>قلب عمّان التاريخي</h1>
+      <p>
+       كانون… نوثّق التاريخ ونخلّد اللحظة
+      </p>
+      <div class="btns">
+        <a href="#gallery" class="btn primary">المعالم</a>
+        <a href="#map" class="btn">الخريطة</a>
+      </div>
+    </div>
+
+    <!-- الكاميرا على اليسار مع شعار كانون -->
+    <div class="heroImg">
+      <div class="camera-body">
+        <div class="camera-logo">Canon</div>
+        <div class="lens">
+          <div class="lens-glass"></div>
+        </div>
+        <div class="camera-top"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <h2>معالم جبل القلعة</h2>
+    <div class="gallery">
+  <figure class="photo">
+    <img src="https://im.vsco.co/aws-us-west-2/fa2339/229632222/695935e5d33fe954f025dcb1/vsco_010326.jpg?dpr=1&w=1200" alt="معبد هرقل الروماني">
+    <figcaption>مشهد أثري يعكس عراقة جبل القلعة، حيث تمتزج بقايا الحضارات القديمة مع ألوان السماء، في صورة تُبرز عمق التاريخ الذي مرّ على عمّان عبر آلاف السنين</figcaption>
+  </figure>
+
+  <figure class="photo">
+    <img src="https://im.vsco.co/aws-us-west-2/fa2339/229632222/695935f6d33fe954f025dcb3/vsco_010326.jpg?dpr=1&w=1200" alt="إطلالة على وسط البلد">
+    <figcaption>إطلالة بانورامية ساحرة على وسط مدينة عمّان من أعلى جبل القلعة، تُظهر تداخل البيوت القديمة مع المدينة الحديثة في مشهد يعكس روح العاصمة وتنوّعها</figcaption>
+  </figure>
+
+  <figure class="photo">
+    <img src="https://im.vsco.co/aws-us-west-2/fa2339/229632222/695935bfd33fe954f025dcb0/vsco_010326.jpg?dpr=1&w=1200" alt="الآثار الأموية">
+    <figcaption>تفاصيل معمارية من الآثار الأموية في جبل القلعة، تُجسّد جمال الفن الإسلامي القديم ودقّة البناء، وتروي قصة مرحلة تاريخية مهمة من تاريخ المنطقة</figcaption>
+  </figure>
+</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <h2>اكتب تجربتك</h2>
+    <p>شاركنا رأيك عن زيارتك لجبل القلعة</p>
+
+    <form class="expForm" id="expForm">
+      <input type="text" placeholder="اسمك (اختياري)">
+      <textarea rows="5" placeholder="اكتب تجربتك هنا..."></textarea>
+      <button type="submit" class="btn primary">إرسال</button>
+    </form>
+
+    <p id="successMsg" style="color:#9fb4d9;margin-top:12px;display:none;">
+      تم الإرسال بنجاح، شكرًا لمشاركتك!
+    </p>
+  </div>
+</section>
+
+<script>
+const form = document.getElementById("expForm");
+const successMsg = document.getElementById("successMsg");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  successMsg.style.display = "block";
+  form.reset();
+});
+</script>
+
+<!-- MAP -->
+<section class="section" id="map">
+  <div class="container">
+    <h2>موقع جبل القلعة</h2>
+    <div class="map">
+      <iframe src="https://www.google.com/maps?q=Umayyad+Palace+Amman+Citadel&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+<!-- BOOKLET QR -->
+<section class="section" id="booklet">
+  <div class="container">
+    <h2>كتيّب جبل القلعة</h2>
+    <p>امسح الباركود للاطّلاع على الكتيّب</p>
+
+    <div class="https://res.cloudinary.com/dhnzingyp/image/upload/v1767463912/كود_نهائي_jbu9fc.png">
+     <img src="https://im.vsco.co/aws-us-west-2/fa2339/229632222/69595c5c7863ee84246d7214/vsco_010326.jpg?dpr=1&w=1600" alt="باركود كتيّب جبل القلعة">
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> جبل القلعة – عمّان
+</footer>
+
+<a class="wa" href="https://wa.me/0770391109" target="_blank">واتساب</a>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
